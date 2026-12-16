@@ -1,0 +1,74 @@
+{
+    "project": "AeroTwin",
+    "week": 2,
+    "task": "Final structured collocation dataset export",
+    "created_utc": "2026-12-16T16:06:17.462688+00:00",
+    "coordinate_system": {
+        "rotor_plane": "XZ",
+        "shaft_axis": "Y",
+        "airflow_direction": "+Y",
+        "domain": {
+            "x_min": -27.5,
+            "x_max": 27.5,
+            "y_min": -27.5,
+            "y_max": 82.5,
+            "z_min": -27.5,
+            "z_max": 27.5
+        },
+        "units": "Model units; physical scale not specified"
+    },
+    "dataset_summary": {
+        "global_interior_points": 20000,
+        "near_blade_interior_points": 10000,
+        "wake_interior_points": 20000,
+        "total_interior_points": 50000,
+        "boundary_records": 31136,
+        "total_records": 81136,
+        "unique_interior_coordinates": 50000,
+        "unique_boundary_coordinates": 30252,
+        "repeated_boundary_records_at_shared_faces": 884,
+        "coordinates_inside_domain": 81136,
+        "coordinates_outside_domain": 0
+    },
+    "region_counts": {
+        "boundary": 31136,
+        "global": 20000,
+        "wake": 20000,
+        "near_blade": 10000
+    },
+    "boundary_label_counts": {
+        "x_min": 6216,
+        "x_max": 6216,
+        "z_min": 6216,
+        "z_max": 6216,
+        "inlet": 3136,
+        "outlet": 3136
+    },
+    "columns": [
+        "x",
+        "y",
+        "z",
+        "region",
+        "boundary"
+    ],
+    "outputs": [
+        "final_collocation_dataset.csv",
+        "final_collocation_points.npy"
+    ],
+    "notes": [
+        "Interior points are grouped as global, near_blade, and wake.",
+        "Boundary records preserve their original face labels.",
+        "Repeated boundary coordinates can occur at shared edges and corners.",
+        "Boundary velocity and pressure values have not been assigned.",
+        "This export is a collocation dataset, not a trained PINN result."
+    ],
+    "validation": {
+        "expected_total_records": 81136,
+        "actual_total_records": 81136,
+        "interior_uniqueness": true,
+        "all_coordinates_finite": true,
+        "all_coordinates_inside_domain": true,
+        "boundary_counts_match": true,
+        "result": "PASS"
+    }
+}

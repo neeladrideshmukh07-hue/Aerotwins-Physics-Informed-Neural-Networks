@@ -1,0 +1,21 @@
+{
+    "project": "AeroTwin",
+    "simulation": "External airflow",
+    "turbine_axis": "Y",
+    "inlet_direction": "-Y",
+    "outlet_direction": "+Y",
+    "reference_diameter": 5.5,
+    "domain": {
+        "x_min": -27.5,
+        "x_max": 27.5,
+        "y_inlet": -27.5,
+        "y_outlet": 82.5,
+        "z_min": -27.5,
+        "z_max": 27.5,
+        "length_x": 55.0,
+        "length_y": 110.0,
+        "length_z": 55.0
+    },
+    "boundary_spacing": 1.0,
+    "turbine_fits_inside_domain": true
+}

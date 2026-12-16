@@ -1,0 +1,5 @@
+band,minimum_distance,maximum_distance,point_count,percentage
+Very close: 0-0.15,0.0,0.15,3181,31.81
+Close: 0.15-0.35,0.15,0.35,2543,25.43
+Intermediate: 0.35-0.70,0.35,0.7,2224,22.24
+Outer: 0.70-1.15,0.7,1.15,2052,20.52

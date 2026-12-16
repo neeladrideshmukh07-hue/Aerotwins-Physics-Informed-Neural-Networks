@@ -1,0 +1,21 @@
+AEROTWIN DOMAIN VALIDATION REPORT
+=============================================
+PASS: Required CSV columns - ['x', 'y', 'z', 'boundary']
+PASS: Dataset shape - (31136, 3)
+PASS: Finite coordinates - All coordinates are finite
+PASS: Turbine watertight - True
+PASS: Turbine fits inside domain - True
+PASS: All boundary coordinates inside domain - 31136/31136
+PASS: inlet boundary - Count=3136, Expected=3136, Correct plane=True
+PASS: outlet boundary - Count=3136, Expected=3136, Correct plane=True
+PASS: x_min boundary - Count=6216, Expected=6216, Correct plane=True
+PASS: x_max boundary - Count=6216, Expected=6216, Correct plane=True
+PASS: z_min boundary - Count=6216, Expected=6216, Correct plane=True
+PASS: z_max boundary - Count=6216, Expected=6216, Correct plane=True
+PASS: Boundary labels - ['inlet', 'outlet', 'x_max', 'x_min', 'z_max', 'z_min']
+
+Total records: 31136
+Unique coordinates: 30252
+Shared edge/corner records: 884
+
+OVERALL RESULT: PASS
