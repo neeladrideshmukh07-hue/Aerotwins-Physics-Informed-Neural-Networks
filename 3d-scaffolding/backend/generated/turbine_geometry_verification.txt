@@ -1,0 +1,108 @@
+AEROTWIN GEOMETRY REPORT
+=============================================
+
+1. FILE INFORMATION
+STL file: C:\Users\Public\aerotwin_turbine_geometry_repaired.stl
+Vertices: 8754
+Faces: 17472
+
+2. BOUNDING BOX
+X: Minimum=-2.750000, Maximum=2.750000, Extent=5.500000
+Y: Minimum=-0.320000, Maximum=0.320000, Extent=0.640000
+Z: Minimum=-2.607794, Maximum=2.607794, Extent=5.215588
+
+3. GEOMETRIC CENTER
+X: 0.000000
+Y: 0.000000
+Z: 0.000000
+
+4. MESH QUALITY
+Watertight: True
+Winding consistent: True
+Euler number: 18
+Surface area: 19.448990
+Volume: 0.976322
+
+5. CONNECTED COMPONENT ANALYSIS
+Total components: 9
+
+Component 1
+  Vertices: 130
+  Faces: 256
+  Dimensions: [0.86000001 0.47999999 0.86000001]
+  Center: [0. 0. 0.]
+  Watertight: True
+  Winding: True
+
+Component 2
+  Vertices: 130
+  Faces: 256
+  Dimensions: [0.5        0.11999999 0.5       ]
+  Center: [0.   0.26 0.  ]
+  Watertight: True
+  Winding: True
+
+Component 3
+  Vertices: 130
+  Faces: 256
+  Dimensions: [0.5        0.11999999 0.5       ]
+  Center: [ 0.   -0.26  0.  ]
+  Watertight: True
+  Winding: True
+
+Component 4
+  Vertices: 1394
+  Faces: 2784
+  Dimensions: [2.44999999 0.23828755 0.70278788]
+  Center: [1.52500001 0.         0.10105431]
+  Watertight: True
+  Winding: True
+
+Component 5
+  Vertices: 1394
+  Faces: 2784
+  Dimensions: [1.8336321  0.23828755 2.17315628]
+  Center: [ 0.85001558  0.         -1.22121596]
+  Watertight: True
+  Winding: True
+
+Component 6
+  Vertices: 1394
+  Faces: 2784
+  Dimensions: [1.31401693 0.23828755 2.47315623]
+  Center: [-0.590208    0.         -1.37121593]
+  Watertight: True
+  Winding: True
+
+Component 7
+  Vertices: 1394
+  Faces: 2784
+  Dimensions: [2.44999999 0.23828755 0.70278788]
+  Center: [-1.52500001  0.         -0.10105431]
+  Watertight: True
+  Winding: True
+
+Component 8
+  Vertices: 1394
+  Faces: 2784
+  Dimensions: [1.8336321  0.23828755 2.17315628]
+  Center: [-0.85001558  0.          1.22121596]
+  Watertight: True
+  Winding: True
+
+Component 9
+  Vertices: 1394
+  Faces: 2784
+  Dimensions: [1.31401693 0.23828755 2.47315623]
+  Center: [0.590208   0.         1.37121593]
+  Watertight: True
+  Winding: True
+
+6. PRELIMINARY ORIENTATION ANALYSIS
+Thinnest overall dimension: Y
+Longest overall dimension: X
+Possible rotor axis: Y (requires hub inspection)
+
+7. VALIDATION SUMMARY
+PASS: Overall mesh quality checks passed.
+PASS: Nine connected components detected.

@@ -1,0 +1,25 @@
+AEROTWIN COMPUTATIONAL DOMAIN REPORT
+=============================================
+Rotor diameter: 5.5
+Rotor axis: Y
+Incoming airflow: -Y
+
+DOMAIN DIMENSIONS
+X: -27.5 to 27.5
+Y: -27.5 to 82.5
+Z: -27.5 to 27.5
+
+Domain length X: 55.0
+Domain length Y: 110.0
+Domain length Z: 55.0
+
+Turbine fits inside domain: True
+Total boundary points: 31136
+
+BOUNDARY POINT COUNTS
+inlet: 3136
+outlet: 3136
+x_min: 6216
+x_max: 6216
+z_min: 6216
+z_max: 6216

@@ -1,0 +1,190 @@
+{
+    "project": "AeroTwin",
+    "task": "Week 2 structured collocation sampling validation",
+    "domain": {
+        "x_min": -27.5,
+        "x_max": 27.5,
+        "y_min": -27.5,
+        "y_max": 82.5,
+        "z_min": -27.5,
+        "z_max": 27.5
+    },
+    "characteristic_diameter": 5.5,
+    "airflow_direction": "+Y",
+    "datasets": {
+        "global": {
+            "point_count": 20000,
+            "expected_point_count": 20000,
+            "unique_point_count": 20000,
+            "duplicate_count": 0,
+            "inside_domain_count": 20000,
+            "outside_domain_count": 0,
+            "count_check": true,
+            "domain_check": true,
+            "uniqueness_check": true
+        },
+        "near_blade": {
+            "point_count": 10000,
+            "expected_point_count": 10000,
+            "unique_point_count": 10000,
+            "duplicate_count": 0,
+            "inside_domain_count": 10000,
+            "outside_domain_count": 0,
+            "count_check": true,
+            "domain_check": true,
+            "uniqueness_check": true
+        },
+        "wake": {
+            "point_count": 20000,
+            "expected_point_count": 20000,
+            "unique_point_count": 20000,
+            "duplicate_count": 0,
+            "inside_domain_count": 20000,
+            "outside_domain_count": 0,
+            "count_check": true,
+            "domain_check": true,
+            "uniqueness_check": true
+        }
+    },
+    "cross_region_exact_duplicates": {
+        "global_and_near_blade": 0,
+        "global_and_wake": 0,
+        "near_blade_and_wake": 0
+    },
+    "near_blade_distance_statistics": {
+        "minimum": 0.0002258745139290876,
+        "maximum": 1.1000000000000005,
+        "mean": 0.42329043176937375,
+        "median": 0.275,
+        "std": 0.34697170616923173,
+        "p05": 0.051686819227333834,
+        "p95": 1.1,
+        "within_0_15": 3181,
+        "within_0_35": 5724,
+        "within_0_70": 7948,
+        "within_1_15": 10000
+    },
+    "near_blade_distance_bands": [
+        {
+            "band": "Very close: 0-0.15",
+            "minimum_distance": 0.0,
+            "maximum_distance": 0.15,
+            "point_count": 3181,
+            "percentage": 31.81
+        },
+        {
+            "band": "Close: 0.15-0.35",
+            "minimum_distance": 0.15,
+            "maximum_distance": 0.35,
+            "point_count": 2543,
+            "percentage": 25.43
+        },
+        {
+            "band": "Intermediate: 0.35-0.70",
+            "minimum_distance": 0.35,
+            "maximum_distance": 0.7,
+            "point_count": 2224,
+            "percentage": 22.24
+        },
+        {
+            "band": "Outer: 0.70-1.15",
+            "minimum_distance": 0.7,
+            "maximum_distance": 1.15,
+            "point_count": 2052,
+            "percentage": 20.52
+        }
+    ],
+    "wake_coverage": {
+        "wake_points_inside_expected_y_range": 20000,
+        "wake_points_outside_expected_y_range": 0,
+        "wake_y_min": 2.751887228272147,
+        "wake_y_max": 54.997579997976445,
+        "expected_y_min": 2.75,
+        "expected_y_max": 55.0,
+        "y_bin_edges": [
+            2.75,
+            7.975,
+            13.2,
+            18.424999999999997,
+            23.65,
+            28.875,
+            34.099999999999994,
+            39.324999999999996,
+            44.55,
+            49.775,
+            55.0
+        ],
+        "y_bin_counts": [
+            2007,
+            2019,
+            2070,
+            1986,
+            2007,
+            2066,
+            1861,
+            1965,
+            1991,
+            2028
+        ],
+        "x_bin_edges": [
+            -8.25,
+            -5.5,
+            -2.75,
+            0.0,
+            2.75,
+            5.5,
+            8.25
+        ],
+        "x_bin_counts": [
+            3336,
+            3297,
+            3387,
+            3369,
+            3317,
+            3294
+        ],
+        "z_bin_edges": [
+            -8.25,
+            -5.5,
+            -2.75,
+            0.0,
+            2.75,
+            5.5,
+            8.25
+        ],
+        "z_bin_counts": [
+            3311,
+            3271,
+            3332,
+            3433,
+            3296,
+            3357
+        ],
+        "empty_y_bins": 0,
+        "empty_x_bins": 0,
+        "empty_z_bins": 0
+    },
+    "global_coverage": {
+        "grid_shape": [
+            5,
+            10,
+            5
+        ],
+        "total_grid_cells": 250,
+        "occupied_grid_cells": 250,
+        "empty_grid_cells": 0,
+        "occupied_cell_percentage": 100.0,
+        "minimum_points_per_occupied_cell": 58,
+        "maximum_points_per_cell": 105
+    },
+    "acceptance_checks": {
+        "near_blade_distance_screen": true,
+        "wake_y_coverage_screen": true,
+        "global_grid_coverage_screen": true
+    },
+    "overall_result": "PASS",
+    "generated_plots": [
+        "near_blade_distance_validation.png",
+        "wake_y_coverage_validation.png"
+    ]
+}

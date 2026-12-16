@@ -1,0 +1,28 @@
+{
+    "project": "AeroTwin",
+    "sampling_method": "Structured region-based sampling",
+    "random_seed": 42,
+    "rotor_axis": "Y",
+    "airflow_direction": "+Y",
+    "reference_diameter": 5.5,
+    "datasets": {
+        "global": {
+            "count": 20000,
+            "inside_turbine": 0,
+            "unique_points": 20000
+        },
+        "near_blade": {
+            "count": 10000,
+            "inside_turbine": 0,
+            "unique_points": 10000
+        },
+        "wake": {
+            "count": 20000,
+            "inside_turbine": 0,
+            "unique_points": 20000
+        }
+    },
+    "total_points": 50000,
+    "all_points_outside_turbine": true,
+    "containment_batch_size": 128
+}
