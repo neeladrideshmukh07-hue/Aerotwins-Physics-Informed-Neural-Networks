@@ -9,9 +9,9 @@ function createBlade() {
   const vertices = [], faces = []
 
   for (let i = 0; i <= slices; i++) {
-    const h = i / slices              // 0 = bottom, 1 = tip
-    const chord = 1.2 - 0.4 * h       // narrower towards the tip
-    const twist = 0.6 * h             // twist in radians
+    const h = i / slices
+    const chord = 1.2 - 0.4 * h
+    const twist = 0.6 * h
 
     for (let j = 0; j < points; j++) {
       const a = (j / points) * Math.PI * 2
@@ -38,7 +38,6 @@ function createBlade() {
     }
   }
 
-  // Close the tip
   const top = slices * points
   for (let j = 1; j < points - 1; j++) faces.push(top, top + j, top + j + 1)
 
@@ -49,9 +48,26 @@ function createBlade() {
   return geometry
 }
 
+// Random collocation points on the blade surface
+function createPoints(geometry, count = 3000) {
+  const pos = geometry.attributes.position, index = geometry.index
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
+  const points = []
+
+  for (let n = 0; n < count; n++) {
+    const f = Math.floor(Math.random() * index.count / 3) * 3
+    a.fromBufferAttribute(pos, index.getX(f))
+    b.fromBufferAttribute(pos, index.getX(f + 1))
+    c.fromBufferAttribute(pos, index.getX(f + 2))
+    let u = Math.random(), v = Math.random()
+    if (u + v > 1) { u = 1 - u; v = 1 - v }
+    points.push(a.clone().addScaledVector(b.sub(a), u).addScaledVector(c.sub(a), v))
+  }
+  return new THREE.BufferGeometry().setFromPoints(points)
+}
+
 const views = { Front: [0, 0, 6], Side: [6, 0, 0], Top: [0, 6, 0.01] }
 
-// Mouse rotation, automatic rotation and camera views
 function Controls({ view, spin }) {
   const { camera, gl } = useThree()
   const ref = useRef(null)
@@ -92,8 +108,10 @@ const button = { padding: '10px 18px', background: '#1b2430', color: '#fff',
 
 export default function JetBlade() {
   const blade = useMemo(createBlade, [])
+  const points = useMemo(() => createPoints(blade), [blade])
   const [view, setView] = useState({ name: 'Front' })
   const [spin, setSpin] = useState(true)
+  const [dots, setDots] = useState(true)
 
   return (
     <div style={{ position: 'fixed', inset: 0, background: '#10151c',
@@ -104,6 +122,11 @@ export default function JetBlade() {
         <directionalLight position={[-5, 2, -5]} intensity={1} />
         <group position={[0, -1.2, 0]}>
           <mesh geometry={blade}><Metal /></mesh>
+          {dots && (
+            <points geometry={points}>
+              <pointsMaterial color="#ffb020" size={0.025} />
+            </points>
+          )}
           <Box y={-0.1} size={[1.6, 0.2, 0.9]} />
           <Box y={-0.3} size={[0.8, 0.2, 0.7]} />
           <Box y={-0.45} size={[1.1, 0.12, 0.7]} />
@@ -128,15 +151,9 @@ export default function JetBlade() {
         <button style={button} onClick={() => setSpin(!spin)}>
           {spin ? 'Stop rotation' : 'Start rotation'}
         </button>
-      </div>
-
-      <div style={{ position: 'absolute', top: 80, right: 20, padding: 16,
-        border: '1px solid #56657a', borderRadius: 4, lineHeight: 1.9 }}>
-        <strong>Blade details</strong><br />
-        Type: jet engine turbine<br />
-        Length: 3 units<br />
-        Width: 1.2 to 0.8 units<br />
-        Twist: 34 degrees
+        <button style={button} onClick={() => setDots(!dots)}>
+          {dots ? 'Hide points' : 'Show points'}
+        </button>
       </div>
     </div>
   )
