@@ -3,6 +3,36 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
+const T_COLD = 300      // kelvin
+const T_HOT = 900
+const DURATION = 10     // seconds of playback
+
+// MOCK temperature: heat enters at the tip (h = 1) and spreads towards the root (h = 0).
+// Later, replace this function with values from the PINN.
+function temperature(h, t) {
+  const d = 1 - h
+  const time = Math.max(t, 0.01)
+  return T_COLD + (T_HOT - T_COLD) * Math.exp(-(d * d) / (4 * 0.03 * time))
+}
+
+// Colours every vertex of the blade for time t (blue = cold, red = hot)
+function paint(geometry, t) {
+  const pos = geometry.attributes.position
+  let colors = geometry.attributes.color
+  if (!colors) {
+    colors = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3)
+    geometry.setAttribute('color', colors)
+  }
+  const c = new THREE.Color()
+  for (let i = 0; i < pos.count; i++) {
+    const h = pos.getY(i) / 3                     // blade height is 3
+    const f = (temperature(h, t) - T_COLD) / (T_HOT - T_COLD)
+    c.setHSL((1 - f) * 0.66, 1, 0.5)              // 0.66 = blue, 0 = red
+    colors.setXYZ(i, c.r, c.g, c.b)
+  }
+  colors.needsUpdate = true
+}
+
 // Builds the blade by stacking airfoil-shaped slices from bottom to top
 function createBlade() {
   const slices = 40, points = 60, height = 3
@@ -107,11 +137,34 @@ const button = { padding: '10px 18px', background: '#1b2430', color: '#fff',
   border: '1px solid #56657a', borderRadius: 4, cursor: 'pointer' }
 
 export default function JetBlade() {
-  const blade = useMemo(createBlade, [])
+  const blade = useMemo(() => {
+    const g = createBlade()
+    paint(g, 0)
+    return g
+  }, [])
   const points = useMemo(() => createPoints(blade), [blade])
   const [view, setView] = useState({ name: 'Front' })
   const [spin, setSpin] = useState(true)
-  const [dots, setDots] = useState(true)
+  const [dots, setDots] = useState(false)
+  const [time, setTime] = useState(0)
+  const [playing, setPlaying] = useState(false)
+
+  // Repaint the blade whenever the time changes
+  useEffect(() => { paint(blade, time) }, [blade, time])
+
+  // Playback: 1 second of simulation per real second
+  useEffect(() => {
+    if (!playing) return
+    const id = setInterval(() => setTime((t) => Math.min(t + 0.05, DURATION)), 50)
+    return () => clearInterval(id)
+  }, [playing])
+
+  useEffect(() => { if (time >= DURATION) setPlaying(false) }, [time])
+
+  const togglePlay = () => {
+    if (!playing && time >= DURATION) setTime(0)
+    setPlaying(!playing)
+  }
 
   return (
     <div style={{ position: 'fixed', inset: 0, background: '#10151c',
@@ -121,10 +174,13 @@ export default function JetBlade() {
         <directionalLight position={[5, 5, 5]} intensity={2} />
         <directionalLight position={[-5, 2, -5]} intensity={1} />
         <group position={[0, -1.2, 0]}>
-          <mesh geometry={blade}><Metal /></mesh>
+          <mesh geometry={blade}>
+            <meshStandardMaterial vertexColors metalness={0.2} roughness={0.5}
+              side={THREE.DoubleSide} />
+          </mesh>
           {dots && (
             <points geometry={points}>
-              <pointsMaterial color="#ffb020" size={0.025} />
+              <pointsMaterial color="#ffffff" size={0.025} />
             </points>
           )}
           <Box y={-0.1} size={[1.6, 0.2, 0.9]} />
@@ -141,19 +197,46 @@ export default function JetBlade() {
         AeroTwin turbine blade
       </h1>
 
-      <div style={{ position: 'absolute', bottom: 20, left: 20,
-        display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        {Object.keys(views).map((name) => (
-          <button key={name} style={button} onClick={() => setView({ name })}>
-            {name} view
+      <div style={{ position: 'absolute', top: 80, right: 20, padding: 16,
+        border: '1px solid #56657a', borderRadius: 4, lineHeight: 1.9,
+        background: 'rgba(16,21,28,0.85)' }}>
+        <strong>Heat at t = {time.toFixed(1)} s</strong><br />
+        Tip: {Math.round(temperature(1, time))} K<br />
+        Middle: {Math.round(temperature(0.5, time))} K<br />
+        Root: {Math.round(temperature(0, time))} K<br />
+        <div style={{ marginTop: 8, height: 12, borderRadius: 3,
+          background: 'linear-gradient(to right, hsl(238 100% 50%), hsl(178 100% 50%), hsl(119 100% 50%), hsl(59 100% 50%), hsl(0 100% 50%))' }} />
+        <div style={{ display: 'flex', justifyContent: 'space-between',
+          fontSize: 12 }}>
+          <span>{T_COLD} K</span><span>{T_HOT} K</span>
+        </div>
+        <div style={{ fontSize: 11, opacity: 0.7 }}>Mock data (PINN not connected yet)</div>
+      </div>
+
+      <div style={{ position: 'absolute', bottom: 20, left: 20, right: 20,
+        display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <button style={button} onClick={togglePlay}>
+            {playing ? 'Pause' : time >= DURATION ? 'Replay' : 'Play'}
           </button>
-        ))}
-        <button style={button} onClick={() => setSpin(!spin)}>
-          {spin ? 'Stop rotation' : 'Start rotation'}
-        </button>
-        <button style={button} onClick={() => setDots(!dots)}>
-          {dots ? 'Hide points' : 'Show points'}
-        </button>
+          <input type="range" min="0" max={DURATION} step="0.05" value={time}
+            onChange={(e) => { setPlaying(false); setTime(Number(e.target.value)) }}
+            style={{ flex: 1, minWidth: 140 }} />
+          <span style={{ minWidth: 90 }}>{time.toFixed(1)} / {DURATION} s</span>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {Object.keys(views).map((name) => (
+            <button key={name} style={button} onClick={() => setView({ name })}>
+              {name} view
+            </button>
+          ))}
+          <button style={button} onClick={() => setSpin(!spin)}>
+            {spin ? 'Stop rotation' : 'Start rotation'}
+          </button>
+          <button style={button} onClick={() => setDots(!dots)}>
+            {dots ? 'Hide points' : 'Show points'}
+          </button>
+        </div>
       </div>
     </div>
   )
