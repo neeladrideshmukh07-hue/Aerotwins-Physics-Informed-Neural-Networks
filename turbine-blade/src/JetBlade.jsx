@@ -96,7 +96,7 @@ function createPoints(geometry, count = 3000) {
   return new THREE.BufferGeometry().setFromPoints(points)
 }
 
-const views = { Front: [0, 0, 6], Side: [6, 0, 0], Top: [0, 6, 0.01] }
+const views = { Front: [0, 0, 8], Side: [8, 0, 0], Top: [0, 8, 0.01] }
 
 function Controls({ view, spin }) {
   const { camera, gl } = useThree()
@@ -167,9 +167,9 @@ export default function JetBlade() {
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: '#10151c',
+    <div style={{ position: 'absolute', inset: 0, background: '#10151c',
       color: '#fff', fontFamily: 'Segoe UI, sans-serif' }}>
-      <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
+      <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
         <ambientLight intensity={0.8} />
         <directionalLight position={[5, 5, 5]} intensity={2} />
         <directionalLight position={[-5, 2, -5]} intensity={1} />
@@ -191,11 +191,6 @@ export default function JetBlade() {
         </group>
         <Controls view={view} spin={spin} />
       </Canvas>
-
-      <h1 style={{ position: 'absolute', top: 0, left: 20, fontSize: 24,
-        color: '#fff' }}>
-        AeroTwin turbine blade
-      </h1>
 
       <div style={{ position: 'absolute', top: 80, right: 20, padding: 16,
         border: '1px solid #56657a', borderRadius: 4, lineHeight: 1.9,

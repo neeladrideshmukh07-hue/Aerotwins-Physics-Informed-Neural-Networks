@@ -1,4 +1,4 @@
 import { createRoot } from 'react-dom/client'
-import JetBlade from './JetBlade.jsx'
+import Dashboard from './Dashboard.jsx'
 
-createRoot(document.getElementById('root')).render(<JetBlade />)
+createRoot(document.getElementById('root')).render(<Dashboard />)
