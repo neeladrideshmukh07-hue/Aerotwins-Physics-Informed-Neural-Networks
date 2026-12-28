@@ -1,9 +1,12 @@
-# Heat equation PINN
+## Synthetic sensor data
 
-`deepxde_heat.py` trains a physics-informed neural network for the 3D heat equation on a unit cube, using DeepXDE and PyTorch.
+`make_dataset.py` creates 200 mock sensor readings for the planned inverse problem (finding alpha).
 
-Run: `py deepxde_heat.py`
+- Positions and times are random points inside the unit cube, with time from 0 to 1.
+- Temperatures come from the exact solution with alpha = 0.1.
+- Random noise (standard deviation 0.01) is added to imitate real sensors.
+- Output: `sensor_data.csv` with columns x, y, z, t, temperature.
 
-Result: relative L2 error of 0.003 against the exact solution.
+Run: `py make_dataset.py` from inside the pinn-deepxde folder.
 
-Limitation: it is not yet trained on the turbine blade shape.
+This is synthetic data, not real engine measurements. The inverse model has not been trained on it yet.
