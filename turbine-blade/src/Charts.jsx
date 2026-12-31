@@ -2,7 +2,7 @@
 // pinnSeconds: measure it (time the trained model predicting at many points).
 // cfdSeconds: take it from a real CFD run or a published source.
 const BENCHMARK = {
-  pinnSeconds: 0.05,
+  pinnSeconds: 0.0025,
   cfdSeconds: 4 * 3600,
   measured: false,
 }
