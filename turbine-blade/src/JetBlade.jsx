@@ -9,10 +9,25 @@ const DURATION = 10     // seconds of playback
 
 // MOCK temperature: heat enters at the tip (h = 1) and spreads towards the root (h = 0).
 // Later, replace this function with values from the PINN.
-function temperature(h, t) {
+function mockTemperature(h, t) {
   const d = 1 - h
   const time = Math.max(t, 0.01)
   return T_COLD + (T_HOT - T_COLD) * Math.exp(-(d * d) / (4 * 0.03 * time))
+}
+
+let table = null   // PINN predictions, loaded from public/predictions.json
+
+// Uses the PINN table if it is loaded (interpolating between grid points), otherwise the mock formula
+function temperature(h, t) {
+  if (!table) return mockTemperature(h, t)
+  const { heights, times, temps } = table
+  const fh = Math.min(Math.max(h, 0), 1) * (heights.length - 1)
+  const ft = Math.min(Math.max(t / DURATION, 0), 1) * (times.length - 1)
+  const i = Math.min(Math.floor(fh), heights.length - 2)
+  const j = Math.min(Math.floor(ft), times.length - 2)
+  const a = fh - i, b = ft - j
+  return (1 - a) * (1 - b) * temps[j][i] + a * (1 - b) * temps[j][i + 1] +
+    (1 - a) * b * temps[j + 1][i] + a * b * temps[j + 1][i + 1]
 }
 
 // Colours every vertex of the blade for time t (blue = cold, red = hot)
@@ -148,9 +163,18 @@ export default function JetBlade() {
   const [dots, setDots] = useState(false)
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(false)
+  const [source, setSource] = useState('mock')
+
+  // Load the PINN predictions if the file exists; otherwise keep the mock data
+  useEffect(() => {
+    fetch('/predictions.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { table = d; setSource('PINN') })
+      .catch(() => {})
+  }, [])
 
   // Repaint the blade whenever the time changes
-  useEffect(() => { paint(blade, time) }, [blade, time])
+  useEffect(() => { paint(blade, time) }, [blade, time, source])
 
   // Playback: 1 second of simulation per real second
   useEffect(() => {
@@ -205,7 +229,7 @@ export default function JetBlade() {
           fontSize: 12 }}>
           <span>{T_COLD} K</span><span>{T_HOT} K</span>
         </div>
-        <div style={{ fontSize: 11, opacity: 0.7 }}>Mock data (PINN not connected yet)</div>
+        <div style={{ fontSize: 11, opacity: 0.7 }}>{source === 'PINN' ? 'PINN predictions (cube model mapped to blade height)' : 'Mock data (PINN not connected yet)'}</div>
       </div>
 
       <div style={{ position: 'absolute', bottom: 20, left: 20, right: 20,
